@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joelito Laurente — AI Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1013;
+    --bg-soft:#15181D;
+    --card:#1A1E24;
+    --line:#262B33;
+    --text:#ECE9E2;
+    --text-dim:#9CA3AF;
+    --mint:#5EEAD4;
+    --amber:#F0A857;
+    --node:#3A4250;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--mint);color:#0E1013;}
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---- nav ---- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(14,16,19,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.05rem;}
+  .logo span{color:var(--mint);}
+  .navlinks{display:flex;gap:28px;font-size:0.88rem;color:var(--text-dim);}
+  .navlinks a:hover{color:var(--mint);}
+  @media(max-width:640px){.navlinks{display:none;}}
+
+  /* ---- hero ---- */
+  header.hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    position:relative;
+    padding-top:64px;
+  }
+  .flow-bg{
+    position:absolute;inset:0;z-index:0;opacity:0.55;
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--mint);
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:"";width:8px;height:8px;border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 0 4px rgba(94,234,212,0.15);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(94,234,212,0.15);}50%{box-shadow:0 0 0 7px rgba(94,234,212,0.05);}}
+  h1.title{
+    font-size:clamp(2.4rem,6vw,4.4rem);
+    font-weight:700;
+    line-height:1.05;
+    max-width:780px;
+  }
+  h1.title .hl{color:var(--mint);}
+  .subtitle{
+    margin-top:22px;
+    font-size:1.1rem;
+    color:var(--text-dim);
+    max-width:560px;
+  }
+  .hero-stack{
+    display:flex;gap:10px;flex-wrap:wrap;
+    margin-top:28px;
+  }
+  .pill{
+    border:1px solid var(--line);
+    background:var(--bg-soft);
+    padding:7px 14px;
+    border-radius:100px;
+    font-size:0.82rem;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--text-dim);
+  }
+  .cta-row{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px;
+    border-radius:8px;
+    font-size:0.92rem;
+    font-weight:600;
+    border:1px solid transparent;
+    transition:transform .15s ease, border-color .15s ease;
+    display:inline-block;
+  }
+  .btn-primary{background:var(--mint);color:#0E1013;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--mint);}
+
+  /* ---- section shared ---- */
+  section{padding:96px 0;border-top:1px solid var(--line);}
+  .section-label{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--amber);
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .section-title{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600;margin-bottom:44px;}
+
+  /* ---- about / pipeline ---- */
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:start;}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--text-dim);margin-bottom:16px;font-size:1rem;}
+  .about-grid p strong{color:var(--text);font-weight:600;}
+  .fact{
+    display:flex;justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .fact:last-child{border-bottom:none;}
+  .fact .k{color:var(--text-dim);}
+  .fact .v{font-family:'JetBrains Mono',monospace;text-align:right;}
+
+  /* ---- workflow / skills as pipeline ---- */
+  .pipeline{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:8px;flex-wrap:wrap;gap:0;
+  }
+  .stage{
+    flex:1;min-width:140px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 18px;
+    text-align:center;
+    position:relative;
+  }
+  .stage .num{font-family:'JetBrains Mono',monospace;color:var(--mint);font-size:0.78rem;}
+  .stage h4{margin-top:8px;font-size:0.98rem;}
+  .connector{
+    width:34px;height:2px;background:var(--node);
+    position:relative;flex-shrink:0;
+  }
+  .connector::after{
+    content:"";position:absolute;right:-1px;top:-3px;
+    border-left:6px solid var(--node);
+    border-top:4px solid transparent;border-bottom:4px solid transparent;
+  }
+  @media(max-width:760px){
+    .pipeline{flex-direction:column;}
+    .connector{width:2px;height:24px;}
+    .connector::after{right:-3px;top:auto;bottom:-1px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--node);}
+    .stage{width:100%;}
+  }
+
+  /* ---- skills ---- */
+  .skill-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media(max-width:760px){.skill-cats{grid-template-columns:1fr;}}
+  .skill-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;
+  }
+  .skill-card h4{font-size:0.92rem;color:var(--amber);margin-bottom:14px;font-family:'JetBrains Mono',monospace;letter-spacing:0.03em;}
+  .skill-card ul{list-style:none;}
+  .skill-card li{font-size:0.94rem;color:var(--text-dim);padding:6px 0;border-bottom:1px solid var(--line);}
+  .skill-card li:last-child{border-bottom:none;}
+  .skill-card li::before{content:"→ ";color:var(--mint);font-family:'JetBrains Mono',monospace;}
+
+  /* ---- experience ---- */
+  .exp-item{
+    display:grid;grid-template-columns:200px 1fr;gap:32px;
+    padding:28px 0;border-bottom:1px solid var(--line);
+  }
+  .exp-item:last-child{border-bottom:none;}
+  @media(max-width:680px){.exp-item{grid-template-columns:1fr;gap:8px;}}
+  .exp-date{font-family:'JetBrains Mono',monospace;color:var(--text-dim);font-size:0.85rem;}
+  .exp-role h4{font-size:1.1rem;margin-bottom:2px;}
+  .exp-role .company{color:var(--mint);font-size:0.92rem;margin-bottom:12px;}
+  .exp-role ul{padding-left:18px;color:var(--text-dim);font-size:0.94rem;}
+  .exp-role li{margin-bottom:6px;}
+
+  /* ---- project ---- */
+  .project-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:36px;
+    position:relative;
+    overflow:hidden;
+  }
+  .project-card h3{font-size:1.4rem;margin-bottom:6px;}
+  .project-tag{
+    display:inline-block;font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;color:var(--bg);background:var(--mint);
+    padding:3px 10px;border-radius:5px;margin-bottom:18px;
+  }
+  .project-card p{color:var(--text-dim);max-width:620px;margin-bottom:20px;}
+  .project-flow{
+    display:flex;align-items:center;gap:0;margin:24px 0;flex-wrap:wrap;
+  }
+  .flow-node{
+    background:var(--bg-soft);border:1px solid var(--node);
+    border-radius:8px;padding:10px 16px;font-size:0.82rem;
+    font-family:'JetBrains Mono',monospace;color:var(--text);
+  }
+  .flow-arrow{color:var(--node);padding:0 10px;font-size:1rem;}
+  .project-results{display:flex;gap:36px;margin-top:24px;flex-wrap:wrap;}
+  .result{}
+  .result .num{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--mint);}
+  .result .label{font-size:0.8rem;color:var(--text-dim);}
+  .status-note{
+    margin-top:24px;font-size:0.85rem;color:var(--amber);
+    font-family:'JetBrains Mono',monospace;
+    border-top:1px dashed var(--line);padding-top:16px;
+  }
+
+  /* ---- contact ---- */
+  .contact-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:32px;}
+  .contact-card{
+    flex:1;min-width:220px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:20px;
+  }
+  .contact-card .k{font-size:0.78rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace;text-transform:uppercase;}
+  .contact-card .v{margin-top:6px;font-size:1rem;}
+  .contact-card a:hover{color:var(--mint);}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0;
+    text-align:center;
+    color:var(--text-dim);
+    font-size:0.85rem;
+    font-family:'JetBrains Mono',monospace;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">JL<span>.</span>automate</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="flow-bg" viewBox="0 0 1040 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#F0A857" stop-opacity="0.3"/>
+      </linearGradient>
+    </defs>
+    <g stroke="#262B33" stroke-width="1.5" fill="none">
+      <path d="M 60 120 L 260 120 L 260 220 L 460 220"/>
+      <path d="M 460 220 L 660 220 L 660 100 L 860 100"/>
+      <path d="M 260 220 L 260 380 L 500 380"/>
+      <path d="M 500 380 L 760 380 L 760 520 L 980 520"/>
+      <path d="M 60 480 L 220 480 L 220 600 L 420 600"/>
+      <path d="M 420 600 L 620 600 L 620 460 L 820 460"/>
+    </g>
+    <g fill="#5EEAD4" opacity="0.85">
+      <circle cx="60" cy="120" r="5"/>
+      <circle cx="260" cy="220" r="5"/>
+      <circle cx="660" cy="100" r="5"/>
+      <circle cx="500" cy="380" r="5"/>
+      <circle cx="60" cy="480" r="5"/>
+      <circle cx="620" cy="460" r="5"/>
+    </g>
+    <g fill="#F0A857" opacity="0.85">
+      <circle cx="460" cy="220" r="5"/>
+      <circle cx="860" cy="100" r="5"/>
+      <circle cx="760" cy="520" r="5"/>
+      <circle cx="980" cy="520" r="5"/>
+      <circle cx="420" cy="600" r="5"/>
+      <circle cx="820" cy="460" r="5"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Available for opportunities</div>
+    <h1 class="title">Joelito Laurente builds the <span class="hl">automations</span> that run quietly behind the scenes.</h1>
+    <p class="subtitle">4th-year IT student at ACLC College of Cebu, currently interning in AI Automation at Bai Finance Group of Companies — connecting CRMs, workflows, and AI tools so manual work disappears.</p>
+    <div class="hero-stack">
+      <span class="pill">GoHighLevel (GHL)</span>
+      <span class="pill">n8n</span>
+      <span class="pill">Make.com</span>
+      <span class="pill">CRM Automation</span>
+    </div>
+    <div class="cta-row">
+      <a href="#project" class="btn btn-primary">See my work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-label">01 / About</div>
+    <h2 class="section-title">From classroom to live client systems</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>4th-year Information Technology student</strong> at ACLC College of Cebu, expected to graduate next year. Alongside my studies, I'm currently interning in <strong>AI Automation</strong> at Bai Finance Group of Companies, where I work on CRM systems and automation pipelines that support real business operations.</p>
+        <p>My focus is on building workflows that remove repetitive manual work — connecting tools like GoHighLevel, n8n, and Make so that leads, follow-ups, and client data move automatically instead of being handled by hand.</p>
+        <p>I'm early in my career, but I learn fast by building real things — not just following tutorials. I'm currently developing my first personal automation project to put that into practice end-to-end.</p>
+      </div>
+      <div>
+        <div class="fact"><span class="k">Status</span><span class="v">4th Year Student</span></div>
+        <div class="fact"><span class="k">School</span><span class="v">ACLC College of Cebu</span></div>
+        <div class="fact"><span class="k">Graduating</span><span class="v">2027</span></div>
+        <div class="fact"><span class="k">Current Role</span><span class="v">AI Automation Intern</span></div>
+        <div class="fact"><span class="k">Company</span><span class="v">Bai Finance Group</span></div>
+        <div class="fact"><span class="k">Based In</span><span class="v">Cebu, Philippines</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-i-work">
+  <div class="wrap">
+    <div class="section-label">02 / Approach</div>
+    <h2 class="section-title">How an automation gets built</h2>
+    <div class="pipeline">
+      <div class="stage"><div class="num">01</div><h4>Map the manual process</h4></div>
+      <div class="connector"></div>
+      <div class="stage"><div class="num">02</div><h4>Connect the CRM &amp; tools</h4></div>
+      <div class="connector"></div>
+      <div class="stage"><div class="num">03</div><h4>Build the workflow</h4></div>
+      <div class="connector"></div>
+      <div class="stage"><div class="num">04</div><h4>Test &amp; monitor</h4></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">03 / Skills</div>
+    <h2 class="section-title">Tools I work with</h2>
+    <div class="skill-cats">
+      <div class="skill-card">
+        <h4>AUTOMATION PLATFORMS</h4>
+        <ul>
+          <li>n8n workflow building</li>
+          <li>Make.com (Integromat)</li>
+          <li>GoHighLevel (GHL)</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>CRM &amp; PROJECT TOOLS</h4>
+        <ul>
+          <li>CRM pipeline setup</li>
+          <li>Lead tracking &amp; tagging</li>
+          <li>Asana project management</li>
+          <li>Workflow triggers &amp; logic</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>AI &amp; LLM</h4>
+        <ul>
+          <li>Prompt engineering</li>
+          <li>LLM integration in workflows</li>
+          <li>AI-assisted automation design</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>CORE / LEARNING</h4>
+        <ul>
+          <li>API integrations</li>
+          <li>Process mapping</li>
+          <li>Webhook &amp; trigger logic</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-label">04 / Experience</div>
+    <h2 class="section-title">Where I've worked</h2>
+    <div class="exp-item">
+      <div class="exp-date">2026 — Present</div>
+      <div class="exp-role">
+        <h4>AI Automation Intern</h4>
+        <div class="company">Bai Finance Group of Companies</div>
+        <ul>
+          <li>Support CRM operations and automation workflows for the company.</li>
+          <li>Work hands-on with automation and CRM tools to streamline internal processes.</li>
+          <li>Gaining practical experience translating manual business processes into automated systems.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">2023 — 2027</div>
+      <div class="exp-role">
+        <h4>BS Information Technology</h4>
+        <div class="company">ACLC College of Cebu</div>
+        <ul>
+          <li>4th-year student, expected graduation in 2027.</li>
+          <li>Building foundational and applied skills in IT, complemented by hands-on internship experience in AI automation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <div class="section-label">05 / Featured Project</div>
+    <h2 class="section-title">Personal project</h2>
+    <div class="project-card">
+      <span class="project-tag">IN PROGRESS</span>
+      <h3>Lead Follow-Up Automation</h3>
+      <p>An automated lead follow-up system built on <strong style="color:var(--text)">n8n</strong> and <strong style="color:var(--text)">GoHighLevel</strong>, designed to catch new leads the moment they come in and follow up with them automatically — instead of relying on someone to remember to do it manually.</p>
+      <div class="project-flow">
+        <div class="flow-node">New Lead Captured</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">GHL Pipeline Update</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">n8n Trigger</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">Automated Follow-Up</div>
+      </div>
+      <div class="project-results">
+        <div class="result"><div class="num">0</div><div class="label">manual touch points needed</div></div>
+        <div class="result"><div class="num">24/7</div><div class="label">always-on response</div></div>
+        <div class="result"><div class="num">2</div><div class="label">tools connected end-to-end</div></div>
+      </div>
+      <div class="status-note">// Currently building — full write-up and repo link coming soon.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-label">06 / Contact</div>
+    <h2 class="section-title">Let's connect</h2>
+    <p style="color:var(--text-dim);max-width:520px;">Open to internship extensions, junior automation roles, and freelance automation work. Reach out below.</p>
+    <div class="contact-row">
+      <div class="contact-card">
+        <div class="k">Email</div>
+        <div class="v"><a href="mailto:joelitolaurente7@gmail.com">joelitolaurente7@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="k">Phone</div>
+        <div class="v"><a href="tel:+639926066737">0992 606 6737</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="k">GitHub</div>
+        <div class="v" style="color:var(--text-dim);">Coming soon</div>
+      </div>
+      <div class="contact-card">
+        <div class="k">Location</div>
+        <div class="v">Cebu, Philippines</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Joelito Laurente — Built with intent, automated with care.
+</footer>
+
+</body>
+</html>
